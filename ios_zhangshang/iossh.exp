@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+# 用法: iossh.exp "<远程命令>"
+set timeout 60
+set cmd [lindex $argv 0]
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+  -o PreferredAuthentications=password -o PubkeyAuthentication=no \
+  -p 2222 mobile@127.0.0.1 $cmd
+expect {
+  -re "yes/no" {send "yes\r"; exp_continue}
+  -re "password:" {send "541324\r"; exp_continue}
+  -re "__DONE_MARKER_" {
+    expect eof
+  }
+  timeout {puts "\n>>> TIMEOUT"; exit 1}
+  eof
+}

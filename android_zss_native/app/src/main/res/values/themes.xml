@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZSSStats" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 实色系统栏：内容由 decorFitsSystemWindows 留出空间，不顶进通知栏/手势栏 -->
+        <item name="android:statusBarColor">#FFF9F9F9</item>
+        <item name="android:navigationBarColor">#FFF9F9F9</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

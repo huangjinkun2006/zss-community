@@ -1,0 +1,96 @@
+# ==== 构建产物 ====
+build/
+*/build/
+.gradle/
+*/.gradle/
+*.dex
+*.class
+*.jar.tmp
+
+# ==== 本地配置（含机器路径/签名信息，不应公开）====
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+id_rsa*
+
+# ==== Xcode / Swift ====
+.build/
+*.xcuserstate
+*.swiftpm/xcode
+DerivedData/
+
+# ==== Python ====
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# ==== 系统/编辑器 ====
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# ==== 工作区记忆（含服务器地址、密钥、凭证，绝不公开）====
+.workbuddy/
+
+# ==== 逆向工程素材（体积大、非项目源码）====
+analysis_apk/
+apk_analysis/
+rea_extract/
+frida_work/
+anti_zhidun/
+ios_reverse/
+backup_oc/
+DataStore/
+downloads/
+telegram_chat_analysis/
+jiguang_sdk_ref/
+sf_symbols_work/
+ios_zss_native/
+android_1119/
+
+# ==== 源码历史备份目录 ====
+android_zss_native/ui_backup_*
+android_zss_native_bak_*
+*_bak_*
+*.bak_*
+*~
+
+# ==== 已生成资源产物（保留脚本，排除大二进制）====
+zss_assets_project/
+
+# ==== 超大中间文件 ====
+*.tar
+*.tar.gz
+*.zip
+!jiguang-sdk.zip
+
+# ==== 安装包走 GitHub Release，不进 git 历史 ====
+*.apk
+*.ipa
+*.idsig
+
+# ==== 数据库文件（含真实用户数据，绝不公开）====
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ==== 编译产物/二进制 ====
+zss-ios-bin-new
+ZSSStats.app.tar.gz
+iso_out/
+ios_zhangshang/build/
+ios_zhangshang/ipa_out/
+ios_zhangshang/sidestore_repo/
+ios_zhangshang/sileo_repo/
+
+# ==== 字体文件（体积大，可从系统获取）====
+*.ttf
+*.ttc

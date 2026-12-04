@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZSSStats" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 深色模式：系统栏用深色，避免白条 -->
+        <item name="android:statusBarColor">#FF1C1C1E</item>
+        <item name="android:navigationBarColor">#FF1C1C1E</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
