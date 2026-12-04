@@ -17,7 +17,7 @@ import java.net.URL
 
 /** 应用内更新：从服务端 /api/version 检查版本 */
 object UpdateChecker {
-    const val CURRENT_VERSION = "3.5"
+    const val CURRENT_VERSION = "3.6"
 
     data class VersionInfo(val version: String, val url: String, val page: String, val notes: String)
 

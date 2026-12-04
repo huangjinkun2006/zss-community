@@ -20,7 +20,7 @@ public final class UpdateChecker {
     private UpdateChecker() {}
 
     /** 当前 App 版本（与服务端 version 字段对比） */
-    public static final String CURRENT_VERSION = "1.5";
+    public static final String CURRENT_VERSION = "1.6";
 
     public interface Callback {
         void onResult(String version, String url, String page, String notes);

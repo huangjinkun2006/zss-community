@@ -255,11 +255,37 @@ data class ArchiveTx(val kind: String, val delta: Long, val balance: Long, val t
 data class ArchiveChar(val name: String, val state: String, val date: String, val level: Int, val honour: Int) {
     companion object { fun parse(o: JSONObject?) = ArchiveChar(J.str(o,"name"), J.str(o,"state"), J.str(o,"date"), J.int(o,"level"), J.int(o,"honour")) }
 }
+
+/** 游戏个人数据：服务端从存档 personalData 解析后放在档案响应的 gameData 字段。 */
+data class GameData(
+    val rankScore: Int = 0, val rankTier: String = "", val rankProgress: Int = 0,
+    val matches: Int = 0, val wins: Int = 0, val kills: Int = 0, val deaths: Int = 0,
+    val damage: Int = 0, val bestKills: Int = 0, val revives: Int = 0, val healing: Int = 0,
+    val winRate: Double = 0.0, val kdRatio: Double = 0.0
+) {
+    /** 老玩家可能没有存档数据，全空时不对外展示卡片。 */
+    val hasData: Boolean get() = rankTier.isNotBlank() || matches > 0 || kills > 0 || damage > 0 || wins > 0
+    companion object {
+        /** null 表示接口未返回 gameData 字段（或字段不是对象）。 */
+        fun parse(o: JSONObject?): GameData? {
+            if (o == null) return null
+            return GameData(
+                rankScore = J.int(o, "rankScore"), rankTier = J.str(o, "rankTier"),
+                rankProgress = J.int(o, "rankProgress"), matches = J.int(o, "matches"),
+                wins = J.int(o, "wins"), kills = J.int(o, "kills"), deaths = J.int(o, "deaths"),
+                damage = J.int(o, "damage"), bestKills = J.int(o, "bestKills"),
+                revives = J.int(o, "revives"), healing = J.int(o, "healing"),
+                winRate = J.double(o, "winRate"), kdRatio = J.double(o, "kdRatio")
+            )
+        }
+    }
+}
 data class PlayerArchive(
     val uid: String, val name: String, val nick: String,
     val money: Long, val diamond: Long, val vipLv: Int, val pay: Long, val crown: Long,
     val chars: Int, val equips: Int, val inviteCount: Int, val lastLogin: String, val createdAt: String,
-    val matches: List<ArchiveMatch>, val tx: List<ArchiveTx>, val charsDetail: List<ArchiveChar>
+    val matches: List<ArchiveMatch>, val tx: List<ArchiveTx>, val charsDetail: List<ArchiveChar>,
+    val gameData: GameData? = null
 ) {
     companion object {
         fun parse(o: JSONObject?): PlayerArchive {
@@ -274,7 +300,8 @@ data class PlayerArchive(
                 lastLogin = J.str(a, "last_login"), createdAt = J.str(a, "created_at"),
                 matches = J.arr(o, "match").let { arr -> (0 until arr.length()).map { ArchiveMatch.parse(arr.optJSONObject(it)) } },
                 tx = J.arr(o, "tx").let { arr -> (0 until arr.length()).map { ArchiveTx.parse(arr.optJSONObject(it)) } },
-                charsDetail = J.arr(o, "chars_detail").let { arr -> (0 until arr.length()).map { ArchiveChar.parse(arr.optJSONObject(it)) } }
+                charsDetail = J.arr(o, "chars_detail").let { arr -> (0 until arr.length()).map { ArchiveChar.parse(arr.optJSONObject(it)) } },
+                gameData = GameData.parse(o?.optJSONObject("gameData"))
             )
         }
     }

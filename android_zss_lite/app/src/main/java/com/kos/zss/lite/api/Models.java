@@ -165,6 +165,59 @@ public final class Models {
         }
     }
 
+    /** 玩家游戏数据：/api/player_archive 的 data.player.gameData，缺字段走默认值 */
+    public static class GameData {
+        public int rankScore;
+        public String rankTier = "";
+        public int rankProgress;
+        public int matches;
+        public int wins;
+        public int kills;
+        public int deaths;
+        public int damage;
+        public int bestKills;
+        public int revives;
+        public int healing;
+        public double winRate;
+        public double kdRatio;
+
+        static GameData parse(JSONObject o) {
+            GameData x = new GameData();
+            if (o == null) return x;
+            x.rankScore = J.intOf(o, "rankScore");
+            x.rankTier = J.str(o, "rankTier");
+            x.rankProgress = J.intOf(o, "rankProgress");
+            x.matches = J.intOf(o, "matches");
+            x.wins = J.intOf(o, "wins");
+            x.kills = J.intOf(o, "kills");
+            x.deaths = J.intOf(o, "deaths");
+            x.damage = J.intOf(o, "damage");
+            x.bestKills = J.intOf(o, "bestKills");
+            x.revives = J.intOf(o, "revives");
+            x.healing = J.intOf(o, "healing");
+            x.winRate = J.doubleOf(o, "winRate");
+            x.kdRatio = J.doubleOf(o, "kdRatio");
+            return x;
+        }
+    }
+
+    /** 玩家档案：/api/player_archive 的 data.player，gameData 缺失时为 null */
+    public static class PlayerArchive {
+        public GameData gameData;
+
+        static PlayerArchive parse(JSONObject o) {
+            PlayerArchive x = new PlayerArchive();
+            if (o == null) return x;
+            JSONObject gd = o.optJSONObject("gameData");
+            if (gd != null) x.gameData = GameData.parse(gd);
+            return x;
+        }
+
+        public static PlayerArchive parse(String root) {
+            return parse(J.obj(root));
+        }
+    }
+
     public static class SocialComment {
         public int id, postId, parentId, created, likeCount, floor;
         public String uid, text, name, avatar; public boolean liked;

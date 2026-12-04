@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kos.zss.stats.api.ArchiveMatch
 import com.kos.zss.stats.api.ArchiveTx
+import com.kos.zss.stats.api.GameData
 import com.kos.zss.stats.api.PlayerArchive
 import com.kos.zss.stats.api.SocialApi
 import kotlinx.coroutines.delay
@@ -133,6 +134,12 @@ private fun ArchiveBody(a: PlayerArchive) {
             WalletItem(SfIcons.CurrencyYen, IOS.Gray, "累计充值", formatNum(a.pay.toDouble()), Modifier.weight(1f))
         }
     }
+    val gd = a.gameData
+    if (gd != null && gd.hasData) {
+        Spacer(Modifier.height(16.dp))
+        SectionTitle("我的游戏数据")
+        IosGroup { GameDataBody(gd) }
+    }
     if (a.matches.isNotEmpty()) {
         Spacer(Modifier.height(16.dp))
         SectionTitle("近期战绩", "${a.matches.size} 场")
@@ -171,5 +178,58 @@ private fun ArchiveTxRow(t: ArchiveTx) {
             fontWeight = FontWeight.Medium, color = if (t.delta >= 0) Z.Green else Z.Red)
         Spacer(Modifier.width(10.dp))
         Text(archiveTs(t.ts), fontSize = 11.sp, color = IOS.Gray)
+    }
+}
+
+/** 「我的游戏数据」卡片：段位 + 两列统计网格，深浅主题自动适配。 */
+@Composable
+private fun GameDataBody(g: GameData) {
+    val rankColor = when (g.rankTier) {
+        "王者", "钻石", "铂金" -> Z.Gold
+        else -> Z.Blue
+    }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        TintedIcon(SfIcons.EmojiEvents, rankColor, 38)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text("当前段位", fontSize = 11.sp, color = archiveLabel2())
+            val tier = g.rankTier.ifBlank { "未定级" }
+            Text("$tier (${g.rankProgress}/1000)", fontSize = 18.sp,
+                fontWeight = FontWeight.Bold, color = rankColor)
+        }
+    }
+    IosSeparator(startIndent = 14)
+    val stats = listOf(
+        "场数" to g.matches.toString(),
+        "总吃鸡数" to g.wins.toString(),
+        "胜率" to String.format(Locale.getDefault(), "%.2f", g.winRate) + "%",
+        "总击败数" to g.kills.toString(),
+        "击败/被击败" to String.format(Locale.getDefault(), "%.2f", g.kdRatio),
+        "总伤害" to g.damage.toString(),
+        "单局最大击败" to g.bestKills.toString(),
+        "总救人数" to g.revives.toString(),
+        "总治疗量" to g.healing.toString()
+    )
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        for (i in stats.indices step 2) {
+            Row(Modifier.fillMaxWidth()) {
+                GameStatItem(stats[i].first, stats[i].second, Z.Blue, Modifier.weight(1f))
+                if (i + 1 < stats.size) {
+                    GameStatItem(stats[i + 1].first, stats[i + 1].second, Z.Blue, Modifier.weight(1f))
+                } else {
+                    Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GameStatItem(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
+    Column(modifier.padding(horizontal = 14.dp, vertical = 9.dp)) {
+        Text(value, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = color)
+        Spacer(Modifier.height(3.dp))
+        Text(label, fontSize = 11.sp, color = archiveLabel2())
     }
 }

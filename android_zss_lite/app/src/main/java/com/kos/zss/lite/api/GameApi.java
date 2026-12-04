@@ -136,6 +136,18 @@ public final class GameApi {
         } catch (java.io.UnsupportedEncodingException ue) { throw new ApiException("E_ENC", "编码错误"); }
     }
 
+    /** 玩家档案：GET /api/player_archive?uid=xxx，取 data.player.gameData */
+    public static Models.PlayerArchive fetchPlayerArchive(String uid) throws ApiException {
+        java.util.Map<String, String> params = new java.util.HashMap<>();
+        params.put("uid", uid == null ? "" : uid);
+        String raw = requestRaw("/api/player_archive", "GET", params);
+        JSONObject root = J.obj(raw);
+        JSONObject data = root.optJSONObject("data");
+        if (data == null) return Models.PlayerArchive.parse(root);
+        JSONObject player = data.optJSONObject("player");
+        return Models.PlayerArchive.parse(player == null ? data : player);
+    }
+
     public static Models.RankResponse fetchRank(String board) throws ApiException {
         String token = Stores.TokenStore.load();
         if (token.isEmpty()) throw new ApiException("E_AUTH", "请先登录");

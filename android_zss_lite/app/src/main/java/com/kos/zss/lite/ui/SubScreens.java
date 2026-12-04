@@ -2254,6 +2254,23 @@ public final class SubScreens {
         head.addView(actions);
         body.addView(head);
 
+        // 游戏数据卡片（gameData 为空时不显示）
+        final LinearLayout gameBox = vertical(act);
+        body.addView(gameBox);
+        if (!targetUid.isEmpty()) {
+            UI.async(act, null, new UI.Bg<Models.GameData>() {
+                public Models.GameData run() throws Exception {
+                    try {
+                        Models.PlayerArchive a = GameApi.fetchPlayerArchive(targetUid);
+                        return a == null ? null : a.gameData;
+                    } catch (Exception ignored) { return null; }
+                }
+            }, new UI.Ui<Models.GameData>() {
+                public void ok(Models.GameData g) { if (g != null) renderGameDataCard(act, gameBox, g); }
+                public void fail(Exception e) {}
+            });
+        }
+
         final LinearLayout postsBox = vertical(act);
         body.addView(UI.header(act, "动态", null));
         body.addView(postsBox);
@@ -2299,6 +2316,43 @@ public final class SubScreens {
             public void fail(Exception e) { postsBox.addView(UI.text(act, "加载失败：" + UI.msg(e), 13, UI.RED, false)); }
         });
         return wrap(act, "个人主页", body);
+    }
+
+    /** 游戏数据卡片：段位 + 两列数据网格 */
+    private static void renderGameDataCard(final Activity act, final LinearLayout box, final Models.GameData g) {
+        if (g == null) return;
+        box.removeAllViews();
+        LinearLayout card = UI.card(act);
+        card.addView(UI.text(act, "游戏数据", 16, UI.INK, true));
+        String tier = (g.rankTier == null || g.rankTier.isEmpty()) ? "未定级" : g.rankTier;
+        card.addView(UI.text(act, tier + "  " + g.rankProgress + "/1000", 18, UI.GOLD, true));
+        String[][] cells = {
+                {"场数", String.valueOf(g.matches)},
+                {"总吃鸡", String.valueOf(g.wins)},
+                {"胜率", g.winRate + "%"},
+                {"总击败", String.valueOf(g.kills)},
+                {"击败/被击败", String.valueOf(g.kdRatio)},
+                {"总伤害", String.valueOf(g.damage)},
+                {"单局最大击败", String.valueOf(g.bestKills)},
+                {"救人", String.valueOf(g.revives)},
+                {"治疗", String.valueOf(g.healing)}
+        };
+        for (int i = 0; i < cells.length; i += 2) {
+            LinearLayout row = new LinearLayout(act);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setWeightSum(2);
+            for (int j = 0; j < 2 && i + j < cells.length; j++) {
+                LinearLayout cell = new LinearLayout(act);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setLayoutParams(new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                cell.addView(UI.text(act, cells[i + j][0], 12, UI.GRAY, false));
+                cell.addView(UI.text(act, cells[i + j][1], 16, UI.INK, true));
+                row.addView(cell);
+            }
+            card.addView(row);
+        }
+        box.addView(card);
     }
 
     private static void renderPosts(final Activity act, final LinearLayout box, final List<Models.SocialPost> posts,

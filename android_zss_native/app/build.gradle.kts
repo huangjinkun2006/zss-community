@@ -12,8 +12,8 @@ android {
         applicationId = "com.kos.zss.stats"
         minSdk = 33
         targetSdk = 36
-        versionCode = 8
-        versionName = "3.5"
+        versionCode = 9
+        versionName = "3.6"
 
         // 极光推送配置
         manifestPlaceholders["JPUSH_PKGNAME"] = applicationId.toString()
