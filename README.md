@@ -37,7 +37,15 @@
 | 安卓精简版 | 1.5 |
 | iOS | 2.4 |
 
-安装包见 [Releases](../../releases)。
+安装包见 [Releases](../../releases)。v3.5 Release 包含全部 35 个历史安装包，采用 ASCII 文件名：
+
+| 系列 | 命名前缀 |
+|---|---|
+| 安卓原版 | `zss-android-*`（如 `zss-android-3.5-exoplayer.apk`） |
+| 安卓精简版 | `zss-lite-*`（如 `zss-lite-1.5-exoplayer.apk`） |
+| iOS | `zss-ios-*`（如 `zss-ios-2.4-cover.ipa`） |
+
+> 注：GitHub Release 上传不支持中文文件名（会返回 404），故统一使用 ASCII 名称。
 
 ## 技术要点
 
