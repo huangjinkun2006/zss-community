@@ -19,6 +19,7 @@
 - 图片全屏预览 + 双指缩放
 - 视频内置播放器（Media3 ExoPlayer / iOS AVPlayer）+ 真实封面
 - 私聊 / 群聊 + 极光推送系统通知
+- 玩家档案「我的游戏数据」卡片：段位、场数、胜率、KD、伤害等（来自游戏服 personalData）
 - 应用内更新检查
 
 **服务端**
@@ -33,17 +34,17 @@
 
 | 端 | 最新版本 |
 |---|---|
-| 安卓原版 | 3.5 |
-| 安卓精简版 | 1.5 |
-| iOS | 2.4 |
+| 安卓原版 | 3.6 |
+| 安卓精简版 | 1.6 |
+| iOS | 2.6 |
 
-安装包见 [Releases](../../releases)。v3.5 Release 包含全部 35 个历史安装包，采用 ASCII 文件名：
+安装包见 [Releases](../../releases)。v3.6 Release 提供当前最新版四个包，v3.5 Release 保留历史安装包，均采用 ASCII 文件名：
 
 | 系列 | 命名前缀 |
 |---|---|
-| 安卓原版 | `zss-android-*`（如 `zss-android-3.5-exoplayer.apk`） |
-| 安卓精简版 | `zss-lite-*`（如 `zss-lite-1.5-exoplayer.apk`） |
-| iOS | `zss-ios-*`（如 `zss-ios-2.4-cover.ipa`） |
+| 安卓原版 | `zss-android-*`（如 `zss-android-3.6-gamedata.apk`） |
+| 安卓精简版 | `zss-lite-*`（如 `zss-lite-1.6-gamedata.apk`） |
+| iOS | `zss-ios-*`（如 `zss-ios-2.6-gamedata.ipa`）+ `zss-ios-bin-2.6` 裸二进制 |
 
 > 注：GitHub Release 上传不支持中文文件名（会返回 404），故统一使用 ASCII 名称。
 
